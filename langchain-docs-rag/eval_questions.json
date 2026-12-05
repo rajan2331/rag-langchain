@@ -1,0 +1,17 @@
+[
+  {"question": "How do I create an agent with tools?", "expected_page": "/langchain/agents"},
+  {"question": "How do I give my agent memory of earlier messages in the conversation?", "expected_page": "/langchain/short-term-memory"},
+  {"question": "What is a checkpointer and what is thread_id used for?", "expected_page": "/langchain/short-term-memory"},
+  {"question": "How do I define a custom tool with the @tool decorator?", "expected_page": "/langchain/tools"},
+  {"question": "How can I stream tokens from the agent as they are generated?", "expected_page": "/langchain/streaming"},
+  {"question": "How do I make the model return JSON that matches a Pydantic schema?", "expected_page": "/langchain/structured-output"},
+  {"question": "How do I switch between OpenAI and Anthropic models?", "expected_page": "/langchain/models"},
+  {"question": "What message types exist, like HumanMessage and AIMessage?", "expected_page": "/langchain/messages"},
+  {"question": "How do I pause the agent and ask a human to approve a tool call?", "expected_page": "/langchain/human-in-the-loop"},
+  {"question": "What is middleware and how do I add it to an agent?", "expected_page": "/langchain/middleware"},
+  {"question": "How do I store user preferences across different conversations?", "expected_page": "/langchain/long-term-memory"},
+  {"question": "How do I block PII or unsafe content before it reaches the model?", "expected_page": "/langchain/guardrails"},
+  {"question": "What chunk size should I use when splitting documents?", "expected_page": "/langchain/chunking"},
+  {"question": "How do I build an agent that queries a SQL database?", "expected_page": "/langchain/sql-agent"},
+  {"question": "What's the difference between a RAG agent and a RAG chain?", "expected_page": "/langchain/rag"}
+]
