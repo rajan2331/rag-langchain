@@ -49,13 +49,22 @@ CHUNK_SIZE = 1000
 CHUNK_OVERLAP = 200
 
 # Step 3: embeddings. "provider:model" string for langchain's init_embeddings, e.g.
-#   openai:text-embedding-3-small   (needs OPENAI_API_KEY)
-#   google_genai:text-embedding-004 (needs GOOGLE_API_KEY + langchain-google-genai)
-#   fake                            (random vectors, free; only for testing the plumbing)
-EMBEDDINGS_MODEL = os.getenv("EMBEDDINGS_MODEL", "openai:text-embedding-3-small")
+#   openai:text-embedding-3-small      (needs OPENAI_API_KEY, paid but tiny cost)
+#   google_genai:gemini-embedding-001  (needs GOOGLE_API_KEY, free tier)
+#   fake                               (random vectors, free; only for testing the plumbing)
+# Steps 4+ must use the SAME embeddings model that built the store: change it -> re-run step 3.
+EMBEDDINGS_MODEL = os.getenv("EMBEDDINGS_MODEL", "google_genai:gemini-embedding-001")
 
 # Step 4: how many chunks to retrieve per question.
 TOP_K = 4
+
+# Step 5+: the chat model that writes answers. "provider:model" for init_chat_model.
+#   google_genai:gemini-flash-latest  (default; free tier, get a key at aistudio.google.com)
+#   groq:llama-3.3-70b-versatile      (also free tier; pip install langchain-groq, GROQ_API_KEY)
+#   openai:gpt-4.1-mini               (paid)
+#   fake                              (canned reply, free; only for testing the plumbing)
+# "-latest" is an alias that always points at Google's current Flash model.
+CHAT_MODEL = os.getenv("CHAT_MODEL", "google_genai:gemini-flash-latest")
 
 
 def get_embeddings():
@@ -64,3 +73,13 @@ def get_embeddings():
         return DeterministicFakeEmbedding(size=256)
     from langchain.embeddings import init_embeddings
     return init_embeddings(EMBEDDINGS_MODEL)
+
+
+def get_chat_model():
+    if CHAT_MODEL == "fake":
+        from langchain_core.language_models.fake_chat_models import FakeListChatModel
+        return FakeListChatModel(responses=["(fake model) This is where the answer would go [1]."])
+    from langchain.chat_models import init_chat_model
+    # temperature=0: same question -> (nearly) same answer, which makes experiments comparable.
+    # max_retries: free tiers have low per-minute limits; back off and retry on 429s.
+    return init_chat_model(CHAT_MODEL, temperature=0, max_retries=6)
